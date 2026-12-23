@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Docs check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files exist
+        run: |
+          for f in PROJECT_PLAN.md REQUIREMENTS.md ARCHITECTURE.md TASKS.md CHANGELOG.md README.md; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+      - name: CHANGELOG has Unreleased section
+        run: grep -q "## \[Unreleased\]" CHANGELOG.md
+
+  # Các job dưới đây chỉ chạy khi Scaffold-ETH 2 đã có trong repo (từ Giai đoạn 1).
+  detect:
+    name: Detect project
+    runs-on: ubuntu-latest
+    outputs:
+      has_app: ${{ steps.d.outputs.has_app }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          if [ -f package.json ] && [ -d packages/hardhat ]; then echo "has_app=true" >> "$GITHUB_OUTPUT"; else echo "has_app=false" >> "$GITHUB_OUTPUT"; fi
+
+  contracts:
+    name: Contracts (compile, lint, test)
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn hardhat:compile
+      - run: yarn hardhat:lint
+      - run: yarn hardhat:test
+
+  frontend:
+    name: Frontend (types, lint, build)
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn next:check-types
+      - run: yarn next:lint
+      - run: yarn next:build
+
+  # Check bắt buộc duy nhất của branch protection: thất bại nếu job nào fail.
+  ci-status:
+    name: CI Status
+    if: always()
+    needs: [docs, detect, contracts, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate
+        run: |
+          echo '${{ toJSON(needs) }}'
+          if echo '${{ join(needs.*.result, ' ') }}' | grep -qE 'failure|cancelled'; then exit 1; fi

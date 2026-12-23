@@ -1,0 +1,23 @@
+name: Chức năng / công việc
+description: Một đơn vị công việc thuộc một giai đoạn
+labels: ["type:feature"]
+body:
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Giai đoạn
+      options: ["1 Nền tảng", "2 Token lõi", "3 Ủy quyền", "4 Kiểm thử & chất lượng", "5 Triển khai", "6 Crowdsale", "7 Web & phát hành"]
+    validations: { required: true }
+  - type: textarea
+    id: desc
+    attributes: { label: Mô tả & yêu cầu liên quan (FR/NFR) }
+    validations: { required: true }
+  - type: textarea
+    id: dod
+    attributes:
+      label: Tiêu chí hoàn thành
+      placeholder: "- [ ] test ...\n- [ ] CI xanh"
+    validations: { required: true }
+  - type: input
+    id: branch
+    attributes: { label: Tên nhánh, placeholder: "feature/p2-transfer" }
