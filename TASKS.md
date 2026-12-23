@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **0 — Lập kế hoạch** (chưa bắt đầu Giai đoạn 1, chờ xác nhận)
+Giai đoạn hiện tại: **1 — Nền tảng & môi trường** (đang thực hiện trên nhánh `feature/p1-scaffold`, bị chặn cục bộ ở Hardhat EDR do Windows Application Control)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -10,16 +10,16 @@ Giai đoạn hiện tại: **0 — Lập kế hoạch** (chưa bắt đầu Giai
 | T-0.2 | Tạo PROJECT_PLAN, REQUIREMENTS, ARCHITECTURE, TASKS, CHANGELOG, README | ✅ |
 | T-0.3 | Tạo CI workflow, template issue/PR | ✅ |
 | T-0.4 | `git init`, commit khởi tạo, tag `v0.0.0` | ✅ |
-| T-0.5 | Chốt câu hỏi mở OQ-1…OQ-4 | ⬜ |
+| T-0.5 | Chốt câu hỏi mở OQ-1…OQ-4 (dùng mặc định đề xuất: 18 decimals, tự viết + đối chiếu OZ, Hardhat) | ✅ |
 
 ## Giai đoạn 1 — Nền tảng & môi trường (nhánh `feature/p1-*`)
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
 | T-1.1 | Tạo repo GitHub, push `main`, bật branch protection | (thủ công) | ⬜ |
 | T-1.2 | Tạo labels, milestones, Project board, issue từ file này | (thủ công) | ⬜ |
-| T-1.3 | Cài yarn/gh, khởi tạo Scaffold-ETH 2 (`create-eth`, Hardhat) | `feature/p1-scaffold` | ⬜ |
-| T-1.4 | Khóa phiên bản Node, chạy chain/deploy/start | `feature/p1-scaffold` | ⬜ |
-| T-1.5 | Điều chỉnh CI theo script thật, PR thử có CI xanh | `feature/p1-ci` | ⬜ |
+| T-1.3 | Cài yarn, khởi tạo Scaffold-ETH 2 (`create-eth`, Hardhat) & `yarn install` | `feature/p1-scaffold` | ✅ |
+| T-1.4 | Khóa phiên bản Node (`.nvmrc`), chạy `format`/`lint`/`next:check-types`/`next:build` (✅); `hardhat:compile`/`test`/`chain`/`deploy` (⛔ bị Windows Application Control chặn `edr.win32-x64-msvc.node`) | `feature/p1-scaffold` | ⛔ |
+| T-1.5 | Điều chỉnh CI theo script thật (`.nvmrc` Node 22 + `hardhat:check-types`); chờ đẩy lên GitHub mở PR thử CI xanh | `feature/p1-scaffold` | 🟦 |
 
 ## Giai đoạn 2 — Token lõi
 | ID | Công việc | Nhánh | Trạng thái |

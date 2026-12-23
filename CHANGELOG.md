@@ -3,6 +3,13 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [SemVer](https://semver.org/lang/vi/). Mọi PR phải thêm mục vào `[Unreleased]`.
 
 ## [Unreleased]
+### Added
+- Khởi tạo nền tảng Scaffold-ETH 2 (Hardhat 3, OpenZeppelin Contracts v5.6, Ethers v6, Next.js 16, RainbowKit v2, Wagmi/Viem) trên nhánh `feature/p1-scaffold`.
+- Thêm `.nvmrc` khóa phiên bản Node `22` (khớp `engines.node >=22.13.0`).
+
+### Changed
+- Cập nhật `.github/workflows/ci.yml` dùng `node-version-file: .nvmrc` và bổ sung bước `yarn hardhat:check-types`.
+- Định dạng mã nguồn toàn monorepo bằng `yarn format`.
 
 ## [0.0.0] - 2026-12-23
 ### Added
