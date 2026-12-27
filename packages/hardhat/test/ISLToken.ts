@@ -1,20 +1,17 @@
 import { expect } from "chai";
 import { network } from "hardhat";
-import type { Abi_ISLToken } from "../generated/abis/ISLToken.js";
-import { loadAndExecuteDeploymentsFromFiles } from "../rocketh/environment.js";
 
-const { provider, networkHelpers, ethers } = await network.create();
+const { networkHelpers, ethers } = await network.create();
 
 const DECIMALS = 18n;
 const INITIAL_SUPPLY = 1_000_000n * 10n ** DECIMALS;
 
 async function deployISLTokenFixture() {
   const [admin, alice, bob, charlie] = await ethers.getSigners();
-  const env = await loadAndExecuteDeploymentsFromFiles({ provider });
-  const { address, abi } = env.get<Abi_ISLToken>("ISLToken");
-  const islToken = await ethers.getContractAt(abi, address);
+  const ISLTokenFactory = await ethers.getContractFactory("ISLToken");
+  const islToken = await ISLTokenFactory.deploy(INITIAL_SUPPLY);
 
-  return { env, islToken, admin, alice, bob, charlie };
+  return { islToken, admin, alice, bob, charlie };
 }
 
 describe("ISLToken — Giai đoạn 2 & 3 (ERC-20 đầy đủ)", function () {

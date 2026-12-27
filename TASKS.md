@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **5 — Triển khai & tương tác** (đang thực hiện trên nhánh `feature/p5-deploy-interact`, chờ kích hoạt deploy Sepolia trên GitHub Actions sau khi gắn remote)
+Giai đoạn hiện tại: **6 — Crowdsale** (đang thực hiện trên nhánh `feature/p6-crowdsale`, chờ chạy `hardhat:test` trên CI/WSL2 do Windows Application Control)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -54,9 +54,9 @@ Giai đoạn hiện tại: **5 — Triển khai & tương tác** (đang thực h
 ## Giai đoạn 6 — Crowdsale
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
-| T-6.1 | Test + contract `buyTokens`, `rate`, `weiRaised` | `feature/p6-crowdsale-buy` | ⬜ |
-| T-6.2 | Giới hạn cung, rút ETH, reentrancy guard | `feature/p6-crowdsale-admin` | ⬜ |
-| T-6.3 | Deploy script nạp token cho Crowdsale | `feature/p6-deploy` | ⬜ |
+| T-6.1 | Hợp đồng `ISLCrowdsale.sol` (`buyTokens`, `rate=1000`, `weiRaised`, `tokensAvailable`, `receive`) + Unit Test | `feature/p6-crowdsale` | ✅ |
+| T-6.2 | Giới hạn kho bán, rút ETH (`withdrawFunds`), thu hồi token dư (`recoverUnsoldTokens`), `Ownable` + `ReentrancyGuard` + `SafeERC20` | `feature/p6-crowdsale` | ✅ |
+| T-6.3 | Script deploy `02_deploy_isl_crowdsale.ts` nạp 500.000 ISL vào Crowdsale + cô lập fixture `test/ISLToken.ts` | `feature/p6-crowdsale` | ✅ |
 
 ## Giai đoạn 7 — Giao diện web & phát hành
 | ID | Công việc | Nhánh | Trạng thái |

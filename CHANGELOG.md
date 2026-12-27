@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 ### Added
+- **Giai đoạn 6 (Crowdsale ICO):** Thêm hợp đồng `packages/hardhat/contracts/ISLCrowdsale.sol` kế thừa OpenZeppelin `Ownable`, `ReentrancyGuard`, dùng `SafeERC20` (`buyTokens`, `receive`, `rate = 1000`, `weiRaised`, `tokensAvailable`, `withdrawFunds`, `recoverUnsoldTokens`), tách biệt hoàn toàn với `ISLToken` (ADR-003).
+- Thêm script triển khai `packages/hardhat/deploy/02_deploy_isl_crowdsale.ts` tự động nạp `500.000 ISL` vào kho bán (idempotent) và 10 Unit Test trong `packages/hardhat/test/ISLCrowdsale.ts`.
 - **Giai đoạn 5 (Triển khai & tương tác):** Thêm script tương tác CLI `packages/hardhat/scripts/interactISLToken.ts` (`yarn interact:isl`) thay thế `truffle console` (Công đoạn 09): đọc metadata, số dư admin và gửi thử `1 ISL`.
 - Thêm workflow triển khai Sepolia thủ công `.github/workflows/deploy-sepolia.yml` với `environment: testnet`, tự chạy `compile` + `test` trước khi deploy, hỗ trợ verify Etherscan và lưu deployment artifacts.
 - **Giai đoạn 4 (Kiểm thử & chất lượng):** Bổ sung 6 test edge-case trong `packages/hardhat/test/ISLToken.ts` (self-transfer, self-transferFrom, chuyển 100% số dư, `MaxUint256` infinite approval, `transferFrom` giá trị `0`, ghi đè `allowance`).
