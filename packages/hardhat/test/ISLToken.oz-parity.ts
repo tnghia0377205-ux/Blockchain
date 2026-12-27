@@ -70,16 +70,16 @@ describe("ISLToken vs OpenZeppelin ERC20 v5 — Parity Tests (GĐ4 — T-4.4)", 
   it("Đều revert cùng các điều kiện lỗi (vượt số dư, vượt allowance, địa chỉ 0)", async function () {
     const { isl, oz, admin, alice, bob } = await networkHelpers.loadFixture(deployParityFixture);
 
-    await expect(isl.connect(alice).transfer(bob.address, 1n)).to.be.reverted;
-    await expect(oz.connect(alice).transfer(bob.address, 1n)).to.be.reverted;
+    await expect(isl.connect(alice).transfer(bob.address, 1n)).to.revert(ethers);
+    await expect(oz.connect(alice).transfer(bob.address, 1n)).to.revert(ethers);
 
-    await expect(isl.connect(admin).transfer(ethers.ZeroAddress, 1n)).to.be.reverted;
-    await expect(oz.connect(admin).transfer(ethers.ZeroAddress, 1n)).to.be.reverted;
+    await expect(isl.connect(admin).transfer(ethers.ZeroAddress, 1n)).to.revert(ethers);
+    await expect(oz.connect(admin).transfer(ethers.ZeroAddress, 1n)).to.revert(ethers);
 
-    await expect(isl.connect(admin).approve(ethers.ZeroAddress, 1n)).to.be.reverted;
-    await expect(oz.connect(admin).approve(ethers.ZeroAddress, 1n)).to.be.reverted;
+    await expect(isl.connect(admin).approve(ethers.ZeroAddress, 1n)).to.revert(ethers);
+    await expect(oz.connect(admin).approve(ethers.ZeroAddress, 1n)).to.revert(ethers);
 
-    await expect(isl.connect(bob).transferFrom(admin.address, alice.address, 1n)).to.be.reverted;
-    await expect(oz.connect(bob).transferFrom(admin.address, alice.address, 1n)).to.be.reverted;
+    await expect(isl.connect(bob).transferFrom(admin.address, alice.address, 1n)).to.revert(ethers);
+    await expect(oz.connect(bob).transferFrom(admin.address, alice.address, 1n)).to.revert(ethers);
   });
 });

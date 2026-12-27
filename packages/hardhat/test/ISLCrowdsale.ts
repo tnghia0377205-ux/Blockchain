@@ -27,7 +27,7 @@ describe("ISLCrowdsale — Giai đoạn 6 (ICO Crowdsale)", function () {
     it("Khởi tạo đúng địa chỉ token, tỷ giá 1.000 ISL/ETH, owner và kho bán 500.000 ISL", async function () {
       const { islToken, crowdsale, admin } = await networkHelpers.loadFixture(deployCrowdsaleFixture);
 
-      expect(await crowdsale.token()).to.equal(await islToken.getAddress());
+      expect(await crowdsale.token()).to.equal(ethers.getAddress(await islToken.getAddress()));
       expect(await crowdsale.rate()).to.equal(RATE);
       expect(await crowdsale.weiRaised()).to.equal(0n);
       expect(await crowdsale.owner()).to.equal(admin.address);
