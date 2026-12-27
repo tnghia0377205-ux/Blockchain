@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **4 — Kiểm thử & chất lượng** (đang thực hiện trên nhánh `feature/p4-quality-testing`, chờ chạy `hardhat:test`/`coverage`/`Slither` trên CI/WSL2 do Windows Application Control)
+Giai đoạn hiện tại: **5 — Triển khai & tương tác** (đang thực hiện trên nhánh `feature/p5-deploy-interact`, chờ kích hoạt deploy Sepolia trên GitHub Actions sau khi gắn remote)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -47,9 +47,9 @@ Giai đoạn hiện tại: **4 — Kiểm thử & chất lượng** (đang thự
 ## Giai đoạn 5 — Triển khai & tương tác
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
-| T-5.1 | Kịch bản console/task (name, symbol, balance, transfer) | `feature/p5-console` | ⬜ |
-| T-5.2 | Workflow deploy Sepolia thủ công + environment | `feature/p5-deploy-workflow` | ⬜ |
-| T-5.3 | Deploy + verify Etherscan, ghi địa chỉ vào README | `feature/p5-sepolia` | ⬜ |
+| T-5.1 | Script tương tác CLI `interactISLToken.ts` (`yarn interact:isl`: đọc metadata, số dư, chuyển 1 ISL) | `feature/p5-deploy-interact` | ✅ |
+| T-5.2 | Workflow deploy Sepolia thủ công `.github/workflows/deploy-sepolia.yml` có `environment: testnet` & verify | `feature/p5-deploy-interact` | ✅ |
+| T-5.3 | Cập nhật `README.md` (hướng dẫn chạy, tương tác CLI, bảng địa chỉ); chờ chạy thật trên Sepolia | `feature/p5-deploy-interact` | 🟦 |
 
 ## Giai đoạn 6 — Crowdsale
 | ID | Công việc | Nhánh | Trạng thái |

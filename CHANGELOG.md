@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 ### Added
+- **Giai đoạn 5 (Triển khai & tương tác):** Thêm script tương tác CLI `packages/hardhat/scripts/interactISLToken.ts` (`yarn interact:isl`) thay thế `truffle console` (Công đoạn 09): đọc metadata, số dư admin và gửi thử `1 ISL`.
+- Thêm workflow triển khai Sepolia thủ công `.github/workflows/deploy-sepolia.yml` với `environment: testnet`, tự chạy `compile` + `test` trước khi deploy, hỗ trợ verify Etherscan và lưu deployment artifacts.
 - **Giai đoạn 4 (Kiểm thử & chất lượng):** Bổ sung 6 test edge-case trong `packages/hardhat/test/ISLToken.ts` (self-transfer, self-transferFrom, chuyển 100% số dư, `MaxUint256` infinite approval, `transferFrom` giá trị `0`, ghi đè `allowance`).
 - Thêm contract tham chiếu `packages/hardhat/contracts/test/ReferenceOZToken.sol` và bộ test đối chiếu `packages/hardhat/test/ISLToken.oz-parity.ts` so khớp hành vi `ISLToken` với `@openzeppelin/contracts` `ERC20` v5.
 - Thêm lệnh `yarn hardhat:coverage` (`hardhat test --network hardhat --coverage`) và tích hợp bước `coverage` + phân tích tĩnh `Slither` (`fail-on: medium`) vào `.github/workflows/ci.yml`.

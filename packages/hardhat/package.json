@@ -21,6 +21,7 @@
     "lint-staged": "eslint",
     "test": "hardhat test --network hardhat --gas-stats",
     "coverage": "hardhat test --network hardhat --coverage",
+    "interact:isl": "tsx scripts/interactISLToken.ts",
     "verify": "tsx scripts/runVerify.ts"
   },
   "dependencies": {
