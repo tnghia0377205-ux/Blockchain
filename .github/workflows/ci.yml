@@ -54,6 +54,14 @@ jobs:
       - run: yarn hardhat:check-types
       - run: yarn hardhat:lint
       - run: yarn hardhat:test
+      - run: yarn hardhat:coverage
+      - name: Static analysis (Slither)
+        uses: crytic/slither-action@v0.4.0
+        with:
+          target: packages/hardhat
+          ignore-compile: true
+          fail-on: medium
+          slither-args: --filter-paths "node_modules|YourContract\.sol|contracts/test"
 
   frontend:
     name: Frontend (types, lint, build)

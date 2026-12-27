@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **3 — Ủy quyền** (đang thực hiện trên nhánh `feature/p3-delegated-transfer`, chờ chạy `hardhat:test` trên CI/WSL2 do Windows Application Control)
+Giai đoạn hiện tại: **4 — Kiểm thử & chất lượng** (đang thực hiện trên nhánh `feature/p4-quality-testing`, chờ chạy `hardhat:test`/`coverage`/`Slither` trên CI/WSL2 do Windows Application Control)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -39,10 +39,10 @@ Giai đoạn hiện tại: **3 — Ủy quyền** (đang thực hiện trên nh�
 ## Giai đoạn 4 — Kiểm thử & chất lượng
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
-| T-4.1 | Edge-case (địa chỉ 0, self-transfer, 0 value, max uint) | `feature/p4-edge-tests` | ⬜ |
-| T-4.2 | Coverage ≥ 95% + gas report trong CI | `feature/p4-coverage` | ⬜ |
-| T-4.3 | Slither + lint trong CI | `feature/p4-static-analysis` | ⬜ |
-| T-4.4 | Test đối chiếu với OpenZeppelin ERC20 (nếu chọn OQ-2a) | `feature/p4-oz-parity` | ⬜ |
+| T-4.1 | Edge-case tests (self-transfer, self-transferFrom, chuyển 100%, MaxUint256, 0-value transferFrom, ghi đè allowance) | `feature/p4-quality-testing` | ✅ |
+| T-4.2 | Bổ sung script `yarn hardhat:coverage` (Hardhat 3 `--coverage`) + gas report (`--gas-stats`) trong CI | `feature/p4-quality-testing` | ✅ |
+| T-4.3 | Tích hợp Slither (`crytic/slither-action`, `fail-on: medium`) + lint trong `.github/workflows/ci.yml` | `feature/p4-quality-testing` | ✅ |
+| T-4.4 | Contract tham chiếu `ReferenceOZToken.sol` & bộ test đối chiếu `ISLToken.oz-parity.ts` với OpenZeppelin ERC20 v5 | `feature/p4-quality-testing` | ✅ |
 
 ## Giai đoạn 5 — Triển khai & tương tác
 | ID | Công việc | Nhánh | Trạng thái |

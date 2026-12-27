@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 ### Added
+- **Giai đoạn 4 (Kiểm thử & chất lượng):** Bổ sung 6 test edge-case trong `packages/hardhat/test/ISLToken.ts` (self-transfer, self-transferFrom, chuyển 100% số dư, `MaxUint256` infinite approval, `transferFrom` giá trị `0`, ghi đè `allowance`).
+- Thêm contract tham chiếu `packages/hardhat/contracts/test/ReferenceOZToken.sol` và bộ test đối chiếu `packages/hardhat/test/ISLToken.oz-parity.ts` so khớp hành vi `ISLToken` với `@openzeppelin/contracts` `ERC20` v5.
+- Thêm lệnh `yarn hardhat:coverage` (`hardhat test --network hardhat --coverage`) và tích hợp bước `coverage` + phân tích tĩnh `Slither` (`fail-on: medium`) vào `.github/workflows/ci.yml`.
 - **Giai đoạn 3 (Ủy quyền):** Bổ sung `allowance`, `approve`, `transferFrom`, sự kiện `Approval` và custom errors (`InvalidSender`, `InvalidSpender`, `InsufficientAllowance`) vào `packages/hardhat/contracts/ISLToken.sol`, hoàn thiện đủ 9 thành phần chuẩn EIP-20.
 - Bổ sung 6 Unit Test cho chuỗi ủy quyền (`approve`, thu hồi `0`, kịch bản slide `100 / 10 / 20 / 10 ISL`, lỗi vượt `allowance`, vượt số dư, địa chỉ `0`) trong `packages/hardhat/test/ISLToken.ts`.
 - **Giai đoạn 2 (Token lõi):** Thêm hợp đồng `packages/hardhat/contracts/ISLToken.sol` với metadata (`InSecLab Token`, `ISL`, `18` decimals, `standard`), tổng cung cố định `1.000.000 ISL`, `balanceOf`, `transfer`, sự kiện `Transfer` và custom errors (`InvalidReceiver`, `InsufficientBalance`).

@@ -197,4 +197,89 @@ describe("ISLToken — Giai đoạn 2 & 3 (ERC-20 đầy đủ)", function () {
         .withArgs(ethers.ZeroAddress);
     });
   });
+
+  describe("Edge Cases (Giai đoạn 4 — T-4.1)", function () {
+    it("Cho phép tự chuyển (self-transfer) mà không làm sai lệch số dư hay tổng cung", async function () {
+      const { islToken, admin } = await networkHelpers.loadFixture(deployISLTokenFixture);
+      const amount = 500n * 10n ** DECIMALS;
+
+      await expect(islToken.connect(admin).transfer(admin.address, amount))
+        .to.emit(islToken, "Transfer")
+        .withArgs(admin.address, admin.address, amount);
+
+      expect(await islToken.balanceOf(admin.address)).to.equal(INITIAL_SUPPLY);
+      expect(await islToken.totalSupply()).to.equal(INITIAL_SUPPLY);
+    });
+
+    it("Cho phép tự chuyển ủy quyền (self-transferFrom) và vẫn trừ đúng allowance", async function () {
+      const { islToken, admin, alice, bob } = await networkHelpers.loadFixture(deployISLTokenFixture);
+      const balance = 100n * 10n ** DECIMALS;
+      const approved = 30n * 10n ** DECIMALS;
+      const spent = 10n * 10n ** DECIMALS;
+
+      await islToken.connect(admin).transfer(alice.address, balance);
+      await islToken.connect(alice).approve(bob.address, approved);
+
+      await expect(islToken.connect(bob).transferFrom(alice.address, alice.address, spent))
+        .to.emit(islToken, "Transfer")
+        .withArgs(alice.address, alice.address, spent);
+
+      expect(await islToken.balanceOf(alice.address)).to.equal(balance);
+      expect(await islToken.allowance(alice.address, bob.address)).to.equal(approved - spent);
+    });
+
+    it("Cho phép chuyển toàn bộ 100% số dư về 0", async function () {
+      const { islToken, admin, alice } = await networkHelpers.loadFixture(deployISLTokenFixture);
+
+      await expect(islToken.connect(admin).transfer(alice.address, INITIAL_SUPPLY))
+        .to.emit(islToken, "Transfer")
+        .withArgs(admin.address, alice.address, INITIAL_SUPPLY);
+
+      expect(await islToken.balanceOf(admin.address)).to.equal(0n);
+      expect(await islToken.balanceOf(alice.address)).to.equal(INITIAL_SUPPLY);
+    });
+
+    it("Giữ nguyên hạn mức khi approve vô hạn (MaxUint256) sau transferFrom", async function () {
+      const { islToken, admin, alice, bob, charlie } = await networkHelpers.loadFixture(deployISLTokenFixture);
+      const balance = 100n * 10n ** DECIMALS;
+      const spend = 25n * 10n ** DECIMALS;
+
+      await islToken.connect(admin).transfer(alice.address, balance);
+      await islToken.connect(alice).approve(bob.address, ethers.MaxUint256);
+
+      await islToken.connect(bob).transferFrom(alice.address, charlie.address, spend);
+
+      expect(await islToken.balanceOf(charlie.address)).to.equal(spend);
+      expect(await islToken.allowance(alice.address, bob.address)).to.equal(ethers.MaxUint256);
+    });
+
+    it("Cho phép transferFrom với giá trị 0 khi allowance bằng 0 theo EIP-20", async function () {
+      const { islToken, alice, bob, charlie } = await networkHelpers.loadFixture(deployISLTokenFixture);
+
+      await expect(islToken.connect(bob).transferFrom(alice.address, charlie.address, 0n))
+        .to.emit(islToken, "Transfer")
+        .withArgs(alice.address, charlie.address, 0n);
+    });
+
+    it("Ghi đè hạn mức allowance từ giá trị cũ sang giá trị mới chính xác", async function () {
+      const { islToken, admin, alice, bob, charlie } = await networkHelpers.loadFixture(deployISLTokenFixture);
+      const balance = 100n * 10n ** DECIMALS;
+      const firstLimit = 80n * 10n ** DECIMALS;
+      const secondLimit = 40n * 10n ** DECIMALS;
+
+      await islToken.connect(admin).transfer(alice.address, balance);
+      await islToken.connect(alice).approve(bob.address, firstLimit);
+      await islToken.connect(alice).approve(bob.address, secondLimit);
+
+      await expect(islToken.connect(bob).transferFrom(alice.address, charlie.address, secondLimit + 1n))
+        .to.be.revertedWithCustomError(islToken, "InsufficientAllowance")
+        .withArgs(bob.address, secondLimit, secondLimit + 1n);
+
+      await expect(islToken.connect(bob).transferFrom(alice.address, charlie.address, secondLimit))
+        .to.emit(islToken, "Transfer")
+        .withArgs(alice.address, charlie.address, secondLimit);
+
+      expect(await islToken.allowance(alice.address, bob.address)).to.equal(0n);
+    });
+  });
 });
