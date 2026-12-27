@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **1 — Nền tảng & môi trường** (đang thực hiện trên nhánh `feature/p1-scaffold`, bị chặn cục bộ ở Hardhat EDR do Windows Application Control)
+Giai đoạn hiện tại: **2 — Token lõi** (đang thực hiện trên nhánh `feature/p2-token-core`, chờ chạy `hardhat:test` trên CI/WSL2 do Windows Application Control)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -24,10 +24,10 @@ Giai đoạn hiện tại: **1 — Nền tảng & môi trường** (đang thực
 ## Giai đoạn 2 — Token lõi
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
-| T-2.1 | Test metadata + totalSupply (viết test trước) | `feature/p2-token-metadata` | ⬜ |
-| T-2.2 | Contract ISLToken: metadata, supply, balanceOf | `feature/p2-token-metadata` | ⬜ |
-| T-2.3 | `transfer` + event + revert | `feature/p2-transfer` | ⬜ |
-| T-2.4 | Script deploy local | `feature/p2-deploy` | ⬜ |
+| T-2.1 | Test metadata + totalSupply (`packages/hardhat/test/ISLToken.ts`) | `feature/p2-token-core` | ✅ |
+| T-2.2 | Contract `ISLToken.sol`: metadata, supply cố định 1.000.000 ISL (18 decimals), `balanceOf` | `feature/p2-token-core` | ✅ |
+| T-2.3 | `transfer` + event `Transfer` + custom errors (`InsufficientBalance`, `InvalidReceiver`) + unit tests | `feature/p2-token-core` | ✅ |
+| T-2.4 | Script deploy local (`packages/hardhat/deploy/01_deploy_isl_token.ts`) | `feature/p2-token-core` | ✅ |
 
 ## Giai đoạn 3 — Ủy quyền
 | ID | Công việc | Nhánh | Trạng thái |

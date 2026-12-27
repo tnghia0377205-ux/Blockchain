@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 ### Added
+- **Giai đoạn 2 (Token lõi):** Thêm hợp đồng `packages/hardhat/contracts/ISLToken.sol` với metadata (`InSecLab Token`, `ISL`, `18` decimals, `standard`), tổng cung cố định `1.000.000 ISL`, `balanceOf`, `transfer`, sự kiện `Transfer` và custom errors (`InvalidReceiver`, `InsufficientBalance`).
+- Thêm bộ Unit Test `packages/hardhat/test/ISLToken.ts` cho metadata, phân bổ tổng cung ban đầu và các kịch bản `transfer` (hợp lệ 250.000 ISL, vượt số dư, địa chỉ 0, chuyển 0 ISL).
+- Thêm script triển khai `packages/hardhat/deploy/01_deploy_isl_token.ts` (tag `ISLToken`).
 - Khởi tạo nền tảng Scaffold-ETH 2 (Hardhat 3, OpenZeppelin Contracts v5.6, Ethers v6, Next.js 16, RainbowKit v2, Wagmi/Viem) trên nhánh `feature/p1-scaffold`.
 - Thêm `.nvmrc` khóa phiên bản Node `22` (khớp `engines.node >=22.13.0`).
 
