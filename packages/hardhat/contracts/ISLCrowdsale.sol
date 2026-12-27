@@ -85,7 +85,7 @@ contract ISLCrowdsale is Ownable, ReentrancyGuard {
      */
     function withdrawFunds() external onlyOwner nonReentrant {
         uint256 balance = address(this).balance;
-        if (balance == 0) {
+        if (balance < 1) {
             revert ZeroBalanceToWithdraw();
         }
 
