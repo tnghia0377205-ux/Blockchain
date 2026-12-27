@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **6 — Crowdsale** (đang thực hiện trên nhánh `feature/p6-crowdsale`, chờ chạy `hardhat:test` trên CI/WSL2 do Windows Application Control)
+Giai đoạn hiện tại: **7 — Giao diện web & phát hành** (đã hoàn thành mã nguồn & build frontend trên nhánh `feature/p7-web-crowdsale`; chờ gắn GitHub remote để chạy CI, deploy Sepolia và release `v1.0.0`)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -61,8 +61,8 @@ Giai đoạn hiện tại: **6 — Crowdsale** (đang thực hiện trên nhánh
 ## Giai đoạn 7 — Giao diện web & phát hành
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
-| T-7.1 | Kết nối ví, địa chỉ rút gọn, đổi tài khoản/mạng | `feature/p7-wallet` | ⬜ |
-| T-7.2 | Bảng thông số realtime | `feature/p7-dashboard` | ⬜ |
-| T-7.3 | Form mua + trạng thái giao dịch + link Etherscan | `feature/p7-buy-form` | ⬜ |
-| T-7.4 | Xử lý lỗi 4001/thiếu ETH/sai mạng | `feature/p7-errors` | ⬜ |
-| T-7.5 | Test Sepolia 0.01 ETH, hoàn thiện README, release v1.0.0 | `feature/p7-release` | ⬜ |
+| T-7.1 | Kết nối ví (RainbowKit), địa chỉ rút gọn, số dư ETH/ISL, tự cập nhật đổi tài khoản/mạng (`hardhat` + `sepolia`) | `feature/p7-web-crowdsale` | ✅ |
+| T-7.2 | Bảng thông số realtime (`rate`, `tokensAvailable`, `weiRaised`, tiến độ mở bán) | `feature/p7-web-crowdsale` | ✅ |
+| T-7.3 | Form mua ISL (`/crowdsale`) + trạng thái giao dịch + link Block Explorer / Etherscan | `feature/p7-web-crowdsale` | ✅ |
+| T-7.4 | Bộ xử lý lỗi tiếng Việt (`islErrorParser.ts`: mã `4001`, thiếu ETH, sai mạng + nút chuyển mạng) | `feature/p7-web-crowdsale` | ✅ |
+| T-7.5 | Kiểm chứng `next:check-types`, `next:lint`, `next:build` (✅); chờ test 0.01 ETH trên Sepolia & release `v1.0.0` sau khi push GitHub | `feature/p7-web-crowdsale` | 🟦 |

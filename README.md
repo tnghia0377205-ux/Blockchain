@@ -2,7 +2,7 @@
 
 Token **ISL** (tổng cung 1.000.000) và Crowdsale bán token bằng ETH, xây trên **Scaffold-ETH 2**. Quản lý bằng Git, GitHub Issues/Projects/Actions.
 
-> **Trạng thái:** Đang ở Giai đoạn 5 (đã cài đặt `ISLToken`, unit test đầy đủ, đối chiếu OpenZeppelin, CI/Slither, script tương tác CLI và workflow deploy Sepolia trên các nhánh feature).
+> **Trạng thái:** Đã hoàn thành mã nguồn toàn bộ 7 giai đoạn trên các nhánh feature riêng biệt (`feature/p1-scaffold` → `feature/p7-web-crowdsale`). Nhánh `main` giữ nguyên tại `v0.0.0` chờ đẩy lên GitHub để chạy kiểm thử CI (`ubuntu-latest`) và hợp nhất theo quy trình PR.
 
 ## 1. Tài liệu
 [PROJECT_PLAN](PROJECT_PLAN.md) · [REQUIREMENTS](REQUIREMENTS.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TASKS](TASKS.md) · [CHANGELOG](CHANGELOG.md)
@@ -27,7 +27,8 @@ yarn start                           # 3. Giao diện web tại http://localhost
   yarn interact:isl
   ```
   Script sẽ đọc `name`, `symbol`, `totalSupply`, `balanceOf(admin)` và thực hiện chuyển thử `1 ISL` kèm in `txHash`.
-- **Tab Debug Contracts:** mở `http://localhost:3000/debug` để gọi trực tiếp `name`, `symbol`, `balanceOf`, `transfer`, `approve`, `transferFrom`.
+- **Trang Crowdsale ICO (`/crowdsale`):** kết nối ví qua RainbowKit, theo dõi realtime tỷ giá (`1 ETH = 1.000 ISL`), số dư khả dụng và ETH huy động, nhập số ETH mua token, xem link Explorer và xử lý lỗi (`4001`, thiếu ETH, sai mạng).
+- **Tab Debug Contracts (`/debug`):** gọi trực tiếp `name`, `symbol`, `balanceOf`, `transfer`, `approve`, `transferFrom`.
 - **Kiểm thử & Coverage:**
   ```bash
   yarn hardhat:test       # Unit tests + gas stats

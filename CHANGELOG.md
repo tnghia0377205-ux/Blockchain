@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 ### Added
+- **Giai đoạn 7 (Giao diện web Crowdsale ICO):** Xây dựng trang `packages/nextjs/app/crowdsale/page.tsx` tích hợp RainbowKit + Wagmi/Viem (kết nối ví, hiển thị số dư ETH/ISL, thông số realtime tỷ giá / tồn kho / ETH huy động, form mua tự tính ISL, trạng thái giao dịch & link Explorer).
+- Thêm định nghĩa ABI `packages/nextjs/contracts/islAbis.ts` và bộ phân tích lỗi Web3 tiếng Việt `packages/nextjs/utils/islErrorParser.ts` (xử lý mã `4001`, thiếu ETH, sai mạng kèm nút chuyển mạng).
+- Thêm liên kết `Crowdsale ICO` vào thanh điều hướng `Header.tsx`, trang chủ `page.tsx` và cấu hình hỗ trợ mạng `sepolia` song song `hardhat` trong `scaffold.config.ts`.
 - **Giai đoạn 6 (Crowdsale ICO):** Thêm hợp đồng `packages/hardhat/contracts/ISLCrowdsale.sol` kế thừa OpenZeppelin `Ownable`, `ReentrancyGuard`, dùng `SafeERC20` (`buyTokens`, `receive`, `rate = 1000`, `weiRaised`, `tokensAvailable`, `withdrawFunds`, `recoverUnsoldTokens`), tách biệt hoàn toàn với `ISLToken` (ADR-003).
 - Thêm script triển khai `packages/hardhat/deploy/02_deploy_isl_crowdsale.ts` tự động nạp `500.000 ISL` vào kho bán (idempotent) và 10 Unit Test trong `packages/hardhat/test/ISLCrowdsale.ts`.
 - **Giai đoạn 5 (Triển khai & tương tác):** Thêm script tương tác CLI `packages/hardhat/scripts/interactISLToken.ts` (`yarn interact:isl`) thay thế `truffle console` (Công đoạn 09): đọc metadata, số dư admin và gửi thử `1 ISL`.

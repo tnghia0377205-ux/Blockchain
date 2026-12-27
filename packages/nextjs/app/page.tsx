@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Address } from "@scaffold-ui/components";
 import { useAccount } from "wagmi";
-import { BugAntIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { BanknotesIcon, BugAntIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useTargetNetwork } from "~~/hooks/scaffold-eth";
 
 const Home = () => {
@@ -42,6 +42,16 @@ const Home = () => {
 
       <div className="grow bg-base-300 w-full mt-16 px-8 py-12">
         <div className="flex justify-center items-center gap-12 flex-col md:flex-row">
+          <div className="flex flex-col bg-base-100 border border-base-300 px-10 py-10 text-center items-center max-w-xs">
+            <BanknotesIcon className="h-8 w-8 text-primary" />
+            <p>
+              Tham gia mua InSecLab Token (ISL) bằng ETH tại trang{" "}
+              <Link href="/crowdsale" className="link font-semibold">
+                Crowdsale ICO
+              </Link>
+              .
+            </p>
+          </div>
           <div className="flex flex-col bg-base-100 border border-base-300 px-10 py-10 text-center items-center max-w-xs">
             <BugAntIcon className="h-8 w-8" />
             <p>
