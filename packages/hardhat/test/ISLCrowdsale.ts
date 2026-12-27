@@ -1,7 +1,5 @@
 import { expect } from "chai";
 import { network } from "hardhat";
-import type { Abi_ISLCrowdsale } from "../generated/abis/ISLCrowdsale.js";
-import type { Abi_ISLToken } from "../generated/abis/ISLToken.js";
 import { loadAndExecuteDeploymentsFromFiles } from "../rocketh/environment.js";
 
 const { provider, networkHelpers, ethers } = await network.create();
@@ -15,11 +13,11 @@ async function deployCrowdsaleFixture() {
   const [admin, buyer, other] = await ethers.getSigners();
   const env = await loadAndExecuteDeploymentsFromFiles({ provider });
 
-  const tokenDep = env.get<Abi_ISLToken>("ISLToken");
-  const saleDep = env.get<Abi_ISLCrowdsale>("ISLCrowdsale");
+  const tokenDep = env.get("ISLToken");
+  const saleDep = env.get("ISLCrowdsale");
 
-  const islToken = await ethers.getContractAt(tokenDep.abi, tokenDep.address);
-  const crowdsale = await ethers.getContractAt(saleDep.abi, saleDep.address);
+  const islToken = await ethers.getContractAt("ISLToken", tokenDep.address);
+  const crowdsale = await ethers.getContractAt("ISLCrowdsale", saleDep.address);
 
   return { islToken, crowdsale, admin, buyer, other };
 }
