@@ -1,7 +1,7 @@
 # TASKS
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong · ⛔ Bị chặn
-Giai đoạn hiện tại: **2 — Token lõi** (đang thực hiện trên nhánh `feature/p2-token-core`, chờ chạy `hardhat:test` trên CI/WSL2 do Windows Application Control)
+Giai đoạn hiện tại: **3 — Ủy quyền** (đang thực hiện trên nhánh `feature/p3-delegated-transfer`, chờ chạy `hardhat:test` trên CI/WSL2 do Windows Application Control)
 
 ## Giai đoạn 0 — Lập kế hoạch
 | ID | Công việc | Trạng thái |
@@ -32,9 +32,9 @@ Giai đoạn hiện tại: **2 — Token lõi** (đang thực hiện trên nhán
 ## Giai đoạn 3 — Ủy quyền
 | ID | Công việc | Nhánh | Trạng thái |
 | :-- | :-- | :-- | :-: |
-| T-3.1 | `approve`/`allowance`/event | `feature/p3-approve` | ⬜ |
-| T-3.2 | `transferFrom` + giảm allowance | `feature/p3-transferfrom` | ⬜ |
-| T-3.3 | Test kịch bản 100/10/20/10 ISL ở slide | `feature/p3-transferfrom` | ⬜ |
+| T-3.1 | `approve` / `allowance` / event `Approval` + custom error `InvalidSpender` | `feature/p3-delegated-transfer` | ✅ |
+| T-3.2 | `transferFrom` + khấu trừ `allowance` + kiểm tra `InsufficientAllowance` / `InsufficientBalance` / địa chỉ 0 | `feature/p3-delegated-transfer` | ✅ |
+| T-3.3 | Unit test kịch bản slide `100 / 10 / 20 / 10 ISL` và các case lỗi ủy quyền | `feature/p3-delegated-transfer` | ✅ |
 
 ## Giai đoạn 4 — Kiểm thử & chất lượng
 | ID | Công việc | Nhánh | Trạng thái |
