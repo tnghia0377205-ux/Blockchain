@@ -55,13 +55,20 @@ jobs:
       - run: yarn hardhat:lint
       - run: yarn hardhat:test
       - run: yarn hardhat:coverage
-      - name: Static analysis (Slither)
+      - name: Static analysis — Slither (ISLToken)
         uses: crytic/slither-action@v0.4.0
         with:
-          target: packages/hardhat
-          ignore-compile: true
+          target: packages/hardhat/contracts/ISLToken.sol
+          solc-version: "0.8.30"
           fail-on: medium
-          slither-args: --filter-paths "node_modules|YourContract\.sol|contracts/test"
+          slither-args: --filter-paths "node_modules"
+      - name: Static analysis — Slither (ISLCrowdsale)
+        uses: crytic/slither-action@v0.4.0
+        with:
+          target: packages/hardhat/contracts/ISLCrowdsale.sol
+          solc-version: "0.8.30"
+          fail-on: medium
+          slither-args: --solc-remaps "@openzeppelin/=packages/hardhat/node_modules/@openzeppelin/" --filter-paths "node_modules"
 
   frontend:
     name: Frontend (types, lint, build)

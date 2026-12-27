@@ -147,6 +147,10 @@ describe("ISLCrowdsale — Giai đoạn 6 (ICO Crowdsale)", function () {
       expect(await ethers.provider.getBalance(await crowdsale.getAddress())).to.equal(0n);
 
       const remaining = await crowdsale.tokensAvailable();
+      await expect(crowdsale.connect(admin).recoverUnsoldTokens(remaining + 1n))
+        .to.be.revertedWithCustomError(crowdsale, "InsufficientTokensAvailable")
+        .withArgs(remaining + 1n, remaining);
+
       await expect(crowdsale.connect(admin).recoverUnsoldTokens(remaining))
         .to.emit(crowdsale, "UnsoldTokensRecovered")
         .withArgs(admin.address, remaining);
