@@ -10,3 +10,12 @@ coverage/
 .yarn/cache
 deployments/localhost/
 *.log
+*.tsbuildinfo
+
+.eslintcache
+.DS_Store
+.vscode
+.idea
+.vercel
+.yarn/install-state.gz
+node_modules
